@@ -1,0 +1,25 @@
+{
+    email your-email@example.com
+}
+
+nksepo.duckdns.org {
+    reverse_proxy localhost:3001 {
+        header_up Host {http.reverse_proxy.upstream.hostport}
+        header_up X-Real-IP {http.request.remote_host}
+        header_up X-Forwarded-For {http.request.remote_host}
+        header_up X-Forwarded-Proto {http.request.scheme}
+    }
+    
+    # Enable WebSocket for Socket.io
+    header_up Connection {http.request.header.Connection}
+    header_up Upgrade {http.request.header.Upgrade}
+    
+    # CORS headers
+    header Access-Control-Allow-Origin "*"
+    header Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+    header Access-Control-Allow-Headers "Content-Type, Authorization"
+    
+    # Handle preflight requests
+    @options method OPTIONS
+    respond @options 204
+}

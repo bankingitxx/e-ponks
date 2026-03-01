@@ -1,0 +1,20 @@
+[build]
+  publish = "frontend/build"
+  command = "cd frontend && npm install && npm run build"
+
+[build.environment]
+  REACT_APP_API_URL = "https://nksepo.duckdns.org"
+  REACT_APP_SOCKET_URL = "https://nksepo.duckdns.org"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[context.production.environment]
+  REACT_APP_API_URL = "https://nksepo.duckdns.org"
+  REACT_APP_SOCKET_URL = "https://nksepo.duckdns.org"
+
+[context.deploy-preview.environment]
+  REACT_APP_API_URL = "https://nksepo.duckdns.org"
+  REACT_APP_SOCKET_URL = "https://nksepo.duckdns.org"
