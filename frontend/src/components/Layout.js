@@ -1,6 +1,6 @@
 import React from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
-import { ShoppingCart, Cashier, Settings } from 'lucide-react';
+import { ShoppingCart, DollarSign, Settings } from 'lucide-react';
 
 const Layout = () => {
   const location = useLocation();
@@ -47,7 +47,7 @@ const Layout = () => {
                   : 'border-transparent text-gray-600 hover:text-gray-900 hover:bg-gray-50'
               }`}
             >
-              <Cashier size={18} />
+              <DollarSign size={18} />
               <span className="font-medium">Cashier</span>
             </Link>
             
